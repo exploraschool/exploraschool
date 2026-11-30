@@ -324,7 +324,29 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
+        // Firebase Auth helper (/__/auth/iframe + /__/auth/handler) must be frameable by
+        // the same origin. Applying DENY / frame-ancestors 'none' here breaks Google login.
+        source: "/__/auth/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+        ],
+      },
+      {
+        source: "/__/firebase/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+        ],
+      },
+      {
+        // All site routes except the Firebase Auth / Hosting proxies above.
+        source: "/((?!__/auth(?:/|$)|__/firebase(?:/|$)).*)",
+        headers: securityHeaders,
+      },
+      {
+        source: "/",
         headers: securityHeaders,
       },
     ];

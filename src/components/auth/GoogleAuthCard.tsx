@@ -184,12 +184,26 @@ export function GoogleAuthCard({
 
       try {
         // Incomplete OAuth redirects can leave firebase:oauthHelperState and hang forever.
+        let timedOut = false;
         const result = await Promise.race([
           getRedirectResult(auth),
           new Promise<null>((resolve) => {
-            window.setTimeout(() => resolve(null), 8_000);
+            window.setTimeout(() => {
+              timedOut = true;
+              resolve(null);
+            }, 8_000);
           }),
         ]);
+        if (timedOut) {
+          try {
+            sessionStorage.removeItem("firebase:oauthHelperState");
+            for (const key of Object.keys(sessionStorage)) {
+              if (key.startsWith("firebase:")) sessionStorage.removeItem(key);
+            }
+          } catch {
+            /* ignore storage errors */
+          }
+        }
         if (result?.user) {
           if (!cancelled) setPhase("verifying");
           const phone = requestPhone ? await phoneFromGoogleAccount(result) : "";

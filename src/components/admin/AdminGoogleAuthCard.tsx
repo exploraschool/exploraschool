@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { GoogleAuthCard } from "@/components/auth/GoogleAuthCard";
 import { adminCopy } from "@/lib/admin-copy";
-import { staffHomePath } from "@/lib/admin-auth-config";
+import { ADMIN_GOOGLE_EMAIL, staffHomePath } from "@/lib/admin-auth-config";
 
 type AdminGoogleAuthCardProps = {
   onSuccess?: () => void;
@@ -25,6 +25,7 @@ export function AdminGoogleAuthCard({
       subtitle={adminCopy.panelName}
       buttonLabel={adminCopy.googleButton}
       loginEndpoint="/api/admin/login"
+      loginHint={ADMIN_GOOGLE_EMAIL}
       unauthorizedMessage={adminCopy.errors.unauthorizedEmail}
       firebaseMissing={adminCopy.errors.firebaseMissing}
       popupBlocked={adminCopy.errors.popupBlocked}
