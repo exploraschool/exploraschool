@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { isAllowedStaffEmail } from "@/lib/admin-auth";
 import { getAdminAuth } from "@/lib/firebase/admin";
-import { emailHasConfirmedBooking } from "@/lib/link-bookings";
+import { emailHasBooking } from "@/lib/link-bookings";
 import {
   STUDENT_SESSION_COOKIE,
   STUDENT_SESSION_MAX_AGE_MS,
@@ -41,11 +41,11 @@ export async function getStudentIdentity(): Promise<StudentSession | null> {
   }
 }
 
-/** Student area: the same Google session, after Explora has accepted a booking. */
+/** Student area: Google session with at least one booking lead on that email. */
 export async function getStudentSession(): Promise<StudentSession | null> {
   const student = await getStudentIdentity();
   if (!student) return null;
-  if (!(await emailHasConfirmedBooking(student.email))) return null;
+  if (!(await emailHasBooking(student.email))) return null;
   return student;
 }
 

@@ -39,11 +39,7 @@ export function StudentGoogleAuthCard({ locale }: StudentGoogleAuthCardProps) {
           router.refresh();
           return;
         }
-        router.push(
-          payload.onboardingComplete
-            ? localizedPath(locale, "/cuenta")
-            : localizedPath(locale, "/cuenta/bienvenida"),
-        );
+        router.push(localizedPath(locale, "/cuenta"));
         router.refresh();
       }}
     />

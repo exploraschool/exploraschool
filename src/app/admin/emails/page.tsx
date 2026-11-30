@@ -9,8 +9,8 @@ export default async function AdminEmailsRedirect({
 }) {
   const params = await searchParams;
   const qs = new URLSearchParams();
-  qs.set("tab", "emails");
   if (params.source) qs.set("source", params.source);
   if (params.page) qs.set("page", params.page);
-  redirect(`/admin/leads?${qs}`);
+  const suffix = qs.toString();
+  redirect(suffix ? `/admin/leads?${suffix}` : "/admin/leads");
 }

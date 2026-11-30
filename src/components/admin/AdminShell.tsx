@@ -6,14 +6,7 @@ import { getAdminSession } from "@/lib/admin-auth";
 import { adminCopy } from "@/lib/admin-copy";
 import { media } from "@/lib/media";
 
-type AdminNavId =
-  | "hoy"
-  | "alumnos"
-  | "reservas"
-  | "instructores"
-  | "leads"
-  | "galeria"
-  | "evaluacion";
+type AdminNavId = "reservas" | "instructores" | "leads" | "galeria";
 
 type AdminShellProps = {
   title: string;
@@ -23,10 +16,8 @@ type AdminShellProps = {
   actions?: ReactNode;
 };
 
-/** Day-to-day first, then content & outreach. Fichas live inside each alumno. */
 const NAV = [
   { href: "/admin/reservas", id: "reservas" as const, label: "Reservas" },
-  { href: "/admin/alumnos", id: "alumnos" as const, label: "Alumnos" },
   { href: "/admin/instructores", id: "instructores" as const, label: "Monitores" },
   { href: "/admin/galeria", id: "galeria" as const, label: "Galería" },
   { href: "/admin/leads", id: "leads" as const, label: "Contactos" },
@@ -40,7 +31,7 @@ export async function AdminShell({
   actions,
 }: AdminShellProps) {
   const session = await getAdminSession();
-  const navActive = active === "evaluacion" ? "alumnos" : active;
+  const navActive = active;
 
   return (
     <div className="min-h-screen bg-nieve">

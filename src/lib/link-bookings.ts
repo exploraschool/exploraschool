@@ -38,7 +38,24 @@ async function collectBookingDocsByEmail(
   return docs;
 }
 
-/** Student area: same email as the booking, and Explora has accepted it. */
+/** Student area: same email as any booking lead (pending, confirmed or cancelled). */
+export async function emailHasBooking(email: string): Promise<boolean> {
+  try {
+    const db = getAdminDb();
+    if (!db) return false;
+    const docs = await collectBookingDocsByEmail(db, email);
+    for (const doc of docs.values()) {
+      const data = doc.data() as Partial<StoredLead>;
+      if (isBookingLead(data)) return true;
+    }
+    return false;
+  } catch (error) {
+    console.error("[link-bookings] booking lookup failed:", error);
+    return false;
+  }
+}
+
+/** @deprecated Prefer emailHasBooking — student area no longer requires confirmation. */
 export async function emailHasConfirmedBooking(email: string): Promise<boolean> {
   try {
     const db = getAdminDb();

@@ -41,9 +41,9 @@ export async function requireExploraWorkspace(): Promise<Extract<AdminWorkspace,
   return { kind: "explora" };
 }
 
-/** Monitor workspace removed; redirects to alumnos. */
+/** Monitor workspace removed; redirects to reservas. */
 export async function requireInstructorWorkspace(): Promise<never> {
-  redirect("/admin/alumnos");
+  redirect("/admin/reservas");
 }
 
 export function workspaceHome(_workspace?: AdminWorkspace | null): string {

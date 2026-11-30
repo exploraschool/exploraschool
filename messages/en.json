@@ -158,7 +158,7 @@
     "formalizeTitle": "Already a student?",
     "formalizeDesc": "If we have already accepted a booking with your email, sign in with Google and we will link this request to your student area. For a first booking, continue with the form.",
     "googleFormalize": "Sign in with Google",
-    "noConfirmedBookingGoogle": "There is no accepted booking with this email yet. Send the request with the form; once we accept it you can enter the student area.",
+    "noConfirmedBookingGoogle": "There is no booking with this email yet. Send the request with the form, then sign in with the same Google account.",
     "googleFormalizeSuccess": "Account connected. Check your details and phone number.",
     "orContinueManual": "or continue with the form",
     "manualFormHint": "If you don't have an accepted booking yet, send the request here. Once we accept it you can enter the student area with this email.",
@@ -322,7 +322,7 @@
       "popupBlocked": "The browser blocked the Google window. Allow pop-ups and try again.",
       "domainUnauthorized": "This domain is not authorised for Google Sign-In.",
       "redirectRecover": "We couldn't recover the Google session.",
-      "noConfirmedBooking": "Student area is for an accepted booking with this same email. If you just requested a lesson, wait until we confirm it. If you booked with a different address, sign in with that Google account.",
+      "noConfirmedBooking": "To see your lessons you need a booking with this same email. If you just requested a class and nothing shows, wait a moment or sign in with the Google account you used to book.",
       "save": "We couldn't save that. Please try again."
     }
   }

@@ -158,7 +158,7 @@
     "formalizeTitle": "¿Ya eres alumno?",
     "formalizeDesc": "Si ya tenemos una reserva aceptada con tu email, entra con Google y vinculamos esta solicitud a tu área. Si es tu primera reserva, sigue con el formulario.",
     "googleFormalize": "Entrar con Google",
-    "noConfirmedBookingGoogle": "Aún no hay una reserva aceptada con este email. Envía la solicitud con el formulario; cuando la aceptemos podrás entrar al área de alumno.",
+    "noConfirmedBookingGoogle": "Aún no hay una reserva con este email. Envía la solicitud con el formulario y luego entra con la misma cuenta de Google.",
     "googleFormalizeSuccess": "Cuenta conectada. Revisa tus datos y el teléfono.",
     "orContinueManual": "o continúa con el formulario",
     "manualFormHint": "Si aún no tienes una reserva aceptada, envía la solicitud aquí. Cuando la aceptemos podrás entrar al área de alumno con este email.",
@@ -322,7 +322,7 @@
       "popupBlocked": "El navegador ha bloqueado la ventana de Google. Permite ventanas emergentes.",
       "domainUnauthorized": "Este dominio no está autorizado para Google Sign-In.",
       "redirectRecover": "No hemos podido recuperar la sesión de Google.",
-      "noConfirmedBooking": "Para entrar al área de alumno hace falta una reserva aceptada con este mismo email. Si acabas de solicitar clase, espera a que la confirmemos. Si reservaste con otro correo, entra con esa cuenta de Google.",
+      "noConfirmedBooking": "Para ver tus clases hace falta una reserva con este mismo email. Si acabas de solicitar clase y no aparece, espera un momento o entra con la cuenta de Google que usaste al reservar.",
       "save": "No se ha podido guardar. Inténtalo de nuevo."
     }
   }

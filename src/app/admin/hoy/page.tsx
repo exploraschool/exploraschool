@@ -1,7 +1,5 @@
 import { redirect } from "next/navigation";
-import { requireAdminPanel } from "@/lib/admin-workspace";
 
-export default async function AdminHoyPage() {
-  await requireAdminPanel();
+export default function AdminHoyPage() {
   redirect("/admin/reservas");
 }

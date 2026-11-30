@@ -81,7 +81,7 @@ export function AdminWorkspacePicker({ instructors, currentSlug = null }: AdminW
                 key={instructor.slug}
                 type="button"
                 disabled={Boolean(busy)}
-                onClick={() => void choose(instructor.slug, "/admin/alumnos")}
+                onClick={() => void choose(instructor.slug, "/admin/reservas")}
                 className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition disabled:opacity-60 ${
                   selected
                     ? "border-oro bg-oro/5 shadow-sm"
