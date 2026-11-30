@@ -201,47 +201,55 @@ export async function POST(request: Request) {
         : {}),
     };
 
-    if (isAdminConfigured()) {
-      const db = getAdminDb();
-      if (db) {
-        const ref = db.collection("leads").doc();
-        const actionTokens = isBooking ? createStoredLeadActionTokens(ref.id) : null;
-        let receivedEmailSentAt: string | undefined;
-        if (isBooking) {
-          try {
-            await sendCustomerBookingReceived(lead);
-            receivedEmailSentAt = new Date().toISOString();
-          } catch (receivedError) {
-            console.error("[leads] Booking received email failed:", receivedError);
-          }
-        }
-        await ref.set({
-          ...lead,
-          ...(actionTokens ?? {}),
-          ...(receivedEmailSentAt ? { receivedEmailSentAt } : {}),
-        });
-        // Team email is sent by Firebase onLeadCreated — do not send it here too.
-        try {
-          await upsertMarketingContact(db, {
-            email: lead.email,
-            name: lead.name,
-            phone: lead.phone,
-            locale: lead.locale,
-            source: isBookingLead(lead) ? "booking" : "contact",
-            leadId: ref.id,
-            status: lead.status,
-            privacyAccepted: true,
-          });
-        } catch (marketingError) {
-          console.error("[leads] Marketing contact upsert failed:", marketingError);
-        }
-        return NextResponse.json({ ok: true, id: ref.id });
-      }
-    } else {
-      console.info("[leads] Firebase not configured — lead logged:", lead.email);
+    if (!isAdminConfigured()) {
+      console.error("[leads] Firebase Admin not configured — refusing lead", lead.email);
+      return NextResponse.json(
+        { error: "storage_unavailable", message: "No se pudo guardar la solicitud" },
+        { status: 503 },
+      );
     }
 
-    return NextResponse.json({ ok: true });
+    const db = getAdminDb();
+    if (!db) {
+      console.error("[leads] Firestore unavailable — refusing lead", lead.email);
+      return NextResponse.json(
+        { error: "storage_unavailable", message: "No se pudo guardar la solicitud" },
+        { status: 503 },
+      );
+    }
+
+    const ref = db.collection("leads").doc();
+    const actionTokens = isBooking ? createStoredLeadActionTokens(ref.id) : null;
+    let receivedEmailSentAt: string | undefined;
+    if (isBooking) {
+      try {
+        await sendCustomerBookingReceived(lead);
+        receivedEmailSentAt = new Date().toISOString();
+      } catch (receivedError) {
+        console.error("[leads] Booking received email failed:", receivedError);
+      }
+    }
+    await ref.set({
+      ...lead,
+      ...(actionTokens ?? {}),
+      ...(receivedEmailSentAt ? { receivedEmailSentAt } : {}),
+    });
+    // Team email is sent by Firebase onLeadCreated — do not send it here too.
+    try {
+      await upsertMarketingContact(db, {
+        email: lead.email,
+        name: lead.name,
+        phone: lead.phone,
+        locale: lead.locale,
+        source: isBookingLead(lead) ? "booking" : "contact",
+        leadId: ref.id,
+        status: lead.status,
+        privacyAccepted: true,
+      });
+    } catch (marketingError) {
+      console.error("[leads] Marketing contact upsert failed:", marketingError);
+    }
+    return NextResponse.json({ ok: true, id: ref.id });
   } catch (error) {
     console.error("[leads] Error:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });

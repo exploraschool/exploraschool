@@ -52,7 +52,7 @@ export const STUDENT_AREA_EMAILS_ENABLED = false;
 
 function getEmailConfig() {
   return {
-    from: process.env.RESEND_FROM ?? "Explora School <onboarding@resend.dev>",
+    from: process.env.RESEND_FROM ?? "Explora School <reservas@explora-school.es>",
     teamTo: process.env.LEAD_NOTIFICATION_EMAIL ?? "explora.sclub@gmail.com",
     siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.explora-school.es").replace(/\/$/, ""),
     confirmSecret: process.env.LEAD_CONFIRM_SECRET,

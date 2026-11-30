@@ -421,7 +421,8 @@ export function buildCustomerConfirmationEmail(params: {
   siteUrl: string;
 }): { subject: string; text: string; html: string } {
   const { data, siteUrl } = params;
-  const isEn = data.locale === "en";
+  // Match Vercel sender: operational club language is always Spanish.
+  const isEn = false;
   const items = Array.isArray(data.bookingItems) ? (data.bookingItems as BookingItem[]) : [];
   const name = String(data.name ?? "").trim();
   const greetingName = firstName(name) || name;
@@ -855,6 +856,139 @@ export function buildCustomerBookingReceivedEmail(params: {
               <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:${BRAND.pizarra};">Explora School &amp; Club</p>
               <p style="margin:0 0 10px;font-size:13px;color:${BRAND.muted};">Sierra Nevada · Granada</p>
               <a href="${escapeHtml(baseUrl)}" style="font-size:13px;color:${BRAND.hielo};text-decoration:underline;">${escapeHtml(baseUrl.replace(/^https?:\/\//, ""))}</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return { subject, text, html };
+}
+
+export function buildCustomerCancellationEmail(params: {
+  data: Record<string, unknown>;
+  siteUrl: string;
+}): { subject: string; text: string; html: string } {
+  const { data, siteUrl } = params;
+  const isEn = false;
+  const items = Array.isArray(data.bookingItems) ? (data.bookingItems as BookingItem[]) : [];
+  const name = String(data.name ?? "").trim();
+  const greetingName = firstName(name) || name;
+  const baseUrl = siteUrl.replace(/\/$/, "") || "https://www.explora-school.es";
+  const logoUrl = `${baseUrl}/images/logo-email.png`;
+  const classesUrl = `${baseUrl}/es/clases`;
+
+  const subject = "No hemos podido confirmar tu reserva — Explora School & Club";
+  const preheader =
+    "Lo sentimos: no hemos podido confirmar tu solicitud para las fechas seleccionadas.";
+  const greeting = greetingName ? `Hola ${greetingName},` : "Hola,";
+  const body =
+    "Gracias por tu interés en Explora School & Club. Lamentablemente no podemos confirmar tu solicitud de reserva para las fechas y horarios que elegiste (disponibilidad, tamaño del grupo u horario).";
+  const next =
+    "Si quieres probar otras fechas u otros formatos de clase, responde a este email o escríbenos por WhatsApp y te ayudamos a buscar una alternativa.";
+
+  const summaryLines = items.map((item, index) => {
+    const discipline = disciplineLabel(item.discipline, item.modality, isEn);
+    return [
+      `${index + 1}. ${productTitle(item.productId, isEn)}`,
+      discipline ? `   Disciplina: ${discipline}` : "",
+      item.date ? `   Fecha: ${formatDate(item.date, isEn)}` : "",
+      item.timeSlotLabel ? `   Horario: ${item.timeSlotLabel}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  });
+
+  const text = [
+    greeting,
+    "",
+    body,
+    "",
+    next,
+    "",
+    items.length > 0 ? "Resumen de la solicitud:" : "",
+    ...summaryLines,
+    "",
+    "Contacto:",
+    CONTACT.email,
+    CONTACT.phoneDisplay,
+    CONTACT.whatsappUrl,
+    "",
+    "Ver clases:",
+    classesUrl,
+  ]
+    .filter((line, index, arr) => !(line === "" && arr[index - 1] === ""))
+    .join("\n")
+    .trim();
+
+  const sessionHtml = items
+    .map((item, index) => {
+      const discipline = disciplineLabel(item.discipline, item.modality, isEn);
+      const dateLabel = item.date ? formatDate(item.date, isEn) : "—";
+      return `
+        <tr>
+          <td style="padding:12px 14px;border-top:${index === 0 ? "0" : `1px solid ${BRAND.border}`};">
+            <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:${BRAND.pizarra};">${escapeHtml(productTitle(item.productId, isEn))}</p>
+            <p style="margin:0;font-size:13px;line-height:1.45;color:${BRAND.muted};">
+              ${escapeHtml([discipline, dateLabel, item.timeSlotLabel].filter(Boolean).join(" · "))}
+            </p>
+          </td>
+        </tr>`;
+    })
+    .join("");
+
+  const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:0;background:${BRAND.nieve};color:${BRAND.pizarra};-webkit-text-size-adjust:100%;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(preheader)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.nieve};">
+    <tr>
+      <td align="center" style="padding:28px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${BRAND.white};border:1px solid ${BRAND.border};border-radius:20px;overflow:hidden;">
+          <tr>
+            <td style="background:${BRAND.nieve};padding:24px 28px 18px;text-align:center;border-bottom:1px solid ${BRAND.border};">
+              <img src="${escapeHtml(logoUrl)}" width="88" height="88" alt="Explora School & Club" style="display:block;margin:0 auto 14px;border:0;outline:none;" />
+              <p style="margin:0 0 8px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:${BRAND.accent};font-weight:700;">Actualización de reserva</p>
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25;color:${BRAND.pizarra};font-weight:700;">No hemos podido confirmar tu reserva</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="height:4px;background:${BRAND.accent};font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="padding:28px;font-family:Arial,Helvetica,sans-serif;">
+              <p style="margin:0 0 14px;font-size:16px;line-height:1.55;color:${BRAND.pizarra};">${escapeHtml(greeting)}</p>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:${BRAND.pizarra};">${escapeHtml(body)}</p>
+              <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:${BRAND.pizarra};">${escapeHtml(next)}</p>
+              ${
+                items.length > 0
+                  ? `<p style="margin:0 0 10px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:${BRAND.hielo};font-weight:700;">Tu solicitud</p>
+                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:${BRAND.nieve};border:1px solid ${BRAND.border};border-radius:14px;">${sessionHtml}</table>`
+                  : ""
+              }
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">
+                <tr>
+                  <td align="center" style="padding:18px;background:#fef2f2;border:1px solid #f0c4c5;border-radius:14px;">
+                    <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:${BRAND.pizarra};">¿Te ayudamos a buscar otra opción?</p>
+                    <a href="${escapeHtml(CONTACT.whatsappUrl)}" style="display:inline-block;padding:12px 20px;background:${BRAND.hielo};color:${BRAND.white};text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;margin:0 6px 8px;">WhatsApp</a>
+                    <a href="${escapeHtml(classesUrl)}" style="display:inline-block;padding:12px 20px;background:${BRAND.white};color:${BRAND.hielo};text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;border:1px solid ${BRAND.border};margin:0 6px 8px;">Ver clases</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:18px 0 0;font-size:13px;line-height:1.5;color:${BRAND.muted};text-align:center;">${escapeHtml(CONTACT.email)} · ${escapeHtml(CONTACT.phoneDisplay)}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 28px 24px;border-top:1px solid ${BRAND.border};background:${BRAND.nieve};font-family:Arial,Helvetica,sans-serif;text-align:center;">
+              <p style="margin:0;font-size:12px;color:${BRAND.muted};">Explora School &amp; Club · Sierra Nevada</p>
             </td>
           </tr>
         </table>

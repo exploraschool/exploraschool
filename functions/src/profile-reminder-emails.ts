@@ -83,9 +83,9 @@ export function buildTeamProfileReminderEmail(
   const name = ctx.name.trim() || ctx.email;
   const sessions = sessionsSummary(ctx.bookingItems ?? [], false);
 
-  const subject = `Ficha incompleta: ${name} — recordatorio alumno mañana`;
+  const subject = `Ficha incompleta: ${name}`;
   const preheader =
-    "Mañana enviaremos el recordatorio automático al alumno si sigue sin completar su ficha.";
+    "El alumno aún no ha completado su ficha. Revisa el admin o contacta si hace falta.";
 
   const text = [
     "Aviso interno Explora",
@@ -100,7 +100,7 @@ export function buildTeamProfileReminderEmail(
     `Lead: ${ctx.leadId}`,
     adminUrl,
     "",
-    "Mañana se enviará el recordatorio automático al alumno si la ficha sigue incompleta.",
+    "Los recordatorios automáticos al alumno están desactivados por ahora. Contacta tú si quieres empujarle a completar la ficha.",
   ]
     .filter((line, index, arr) => !(line === "" && arr[index - 1] === ""))
     .join("\n")
@@ -154,7 +154,7 @@ export function buildTeamProfileReminderEmail(
                 </tr>
               </table>
               <p style="margin:0 0 22px;font-size:14px;line-height:1.55;color:${BRAND.pizarra};">
-                <strong>Mañana</strong> se enviará el recordatorio automático al alumno si la ficha sigue incompleta. Puedes contactarle antes si quieres.
+                Los recordatorios automáticos al alumno están desactivados por ahora. Contacta tú si quieres empujarle a completar la ficha.
               </p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>

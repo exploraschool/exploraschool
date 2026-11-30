@@ -6,6 +6,7 @@ import { defineSecret, defineString } from "firebase-functions/params";
 import { logger } from "firebase-functions";
 import {
   buildCustomerBookingReceivedEmail,
+  buildCustomerCancellationEmail,
   buildCustomerConfirmationEmail,
   buildTeamNotificationEmail,
   createLeadCancelToken,
@@ -30,7 +31,7 @@ const notificationEmailParam = defineString("LEAD_NOTIFICATION_EMAIL", {
   default: "explora.sclub@gmail.com",
 });
 const resendFromParam = defineString("RESEND_FROM", {
-  default: "Explora School <onboarding@resend.dev>",
+  default: "Explora School <reservas@explora-school.es>",
 });
 const siteUrlParam = defineString("SITE_URL", {
   default: "https://www.explora-school.es",
@@ -243,28 +244,71 @@ export const onLeadUpdated = onDocumentUpdated(
 
     const previousStatus = String(before.status ?? "");
     const nextStatus = String(after.status ?? "");
-    if (previousStatus === nextStatus || nextStatus !== "confirmed") return;
+    if (previousStatus === nextStatus) return;
+    if (nextStatus !== "confirmed" && nextStatus !== "cancelled") return;
 
     const isBooking = isBookingLead(after);
     if (!isBooking) return;
 
-    if (after.confirmationEmailSentAt) {
-      logger.info("Customer confirmation already sent from API", {
-        leadId: event.params.leadId,
-      });
-      return;
-    }
-
-    const customerEmail = String(after.email ?? "");
+    const customerEmail = String(after.email ?? "").trim();
     if (!customerEmail) {
-      logger.warn("Confirmed booking without customer email", { leadId: event.params.leadId });
+      logger.warn("Booking status email skipped: no customer email", {
+        leadId: event.params.leadId,
+        nextStatus,
+      });
       return;
     }
 
     const apiKey = resendApiKeyParam.value();
     const from = resendFromParam.value();
     const siteUrl = siteUrlParam.value().replace(/\/$/, "");
-    const { subject, text, html } = buildCustomerConfirmationEmail({
+
+    if (nextStatus === "confirmed") {
+      if (after.confirmationEmailSentAt) {
+        logger.info("Customer confirmation already sent from API", {
+          leadId: event.params.leadId,
+        });
+        return;
+      }
+
+      const { subject, text, html } = buildCustomerConfirmationEmail({
+        data: after,
+        siteUrl,
+      });
+
+      try {
+        await sendResendEmail(apiKey, {
+          from,
+          to: [customerEmail],
+          subject,
+          text,
+          html,
+        });
+        await event.data?.after.ref.update({
+          confirmationEmailSentAt: new Date().toISOString(),
+        });
+        logger.info("Customer confirmation sent", {
+          leadId: event.params.leadId,
+          to: customerEmail,
+        });
+      } catch (error) {
+        logger.error("Failed to send customer confirmation", {
+          leadId: event.params.leadId,
+          error,
+        });
+        throw error;
+      }
+      return;
+    }
+
+    if (after.cancellationEmailSentAt) {
+      logger.info("Customer cancellation already sent from API", {
+        leadId: event.params.leadId,
+      });
+      return;
+    }
+
+    const { subject, text, html } = buildCustomerCancellationEmail({
       data: after,
       siteUrl,
     });
@@ -278,14 +322,14 @@ export const onLeadUpdated = onDocumentUpdated(
         html,
       });
       await event.data?.after.ref.update({
-        confirmationEmailSentAt: new Date().toISOString(),
+        cancellationEmailSentAt: new Date().toISOString(),
       });
-      logger.info("Customer confirmation sent", {
+      logger.info("Customer cancellation sent", {
         leadId: event.params.leadId,
         to: customerEmail,
       });
     } catch (error) {
-      logger.error("Failed to send customer confirmation", {
+      logger.error("Failed to send customer cancellation", {
         leadId: event.params.leadId,
         error,
       });
