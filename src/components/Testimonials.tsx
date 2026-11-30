@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
+import { TripadvisorLogo } from "@/components/TripadvisorLogo";
 import { getFeaturedReviews } from "@/data/reviews";
 import { pickLocale } from "@/lib/locale";
 
@@ -21,12 +22,13 @@ export function Testimonials({ locale, limit = 6 }: TestimonialsProps) {
               eyebrow={pickLocale(locale, "Opiniones", "Reviews")}
               title={pickLocale(locale, "Lo que dicen nuestros clientes", "What our guests say")}
             />
-            <img
-              src="/images/tripadvisor-logo.svg"
-              alt={pickLocale(locale, "Valoraciones de Explora School en TripAdvisor", "Explora School ratings on TripAdvisor")}
-              width={148}
-              height={32}
-              className="h-7 w-auto max-w-[9.5rem] shrink-0 self-start sm:mb-1 sm:h-8"
+            <TripadvisorLogo
+              title={pickLocale(
+                locale,
+                "Valoraciones de Explora School en TripAdvisor",
+                "Explora School ratings on TripAdvisor",
+              )}
+              className="shrink-0 self-start text-nieve sm:mb-1"
             />
           </div>
         </Reveal>

@@ -115,7 +115,7 @@ export function Header({ locale }: HeaderProps) {
         className={`site-header ${scrolled || menuOpen ? "site-header--scrolled" : "site-header--top"}`}
       >
         <div className="container-page site-header__bar">
-          <Link href="/" className="site-header__brand" onClick={onBrandClick}>
+          <Link href="/" prefetch={false} className="site-header__brand" onClick={onBrandClick}>
             <Image
               src={media.logo}
               alt="Explora School & Club"
