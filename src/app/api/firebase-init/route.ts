@@ -6,14 +6,12 @@ import { NextResponse } from "next/server";
  * URL 404s ("Site Not Found") and Google login ends on a blank screen.
  */
 export function GET() {
+  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "";
   const config = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "",
-    authDomain:
-      process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ??
-      (process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
-        ? `${process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID}.firebaseapp.com`
-        : ""),
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "",
+    // Keep Auth on *.firebaseapp.com — custom domain Hosting is not configured.
+    authDomain: projectId ? `${projectId}.firebaseapp.com` : "",
+    projectId,
     storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ?? "",
     messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ?? "",
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? "",
