@@ -257,7 +257,7 @@ const CONTENT_SECURITY_POLICY = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebasestorage.googleapis.com https://storage.googleapis.com https://api.open-meteo.com https://*.open-meteo.com wss://*.firebaseio.com",
-  "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.google.com",
+  "frame-src 'self' https://*.firebaseapp.com https://*.google.com https://accounts.google.com https://apis.google.com",
   "worker-src 'self' blob:",
   "upgrade-insecure-requests",
 ].join("; ");
@@ -281,7 +281,7 @@ const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
   // Google Identity / Firebase popup auth polls window.closed; same-origin COOP breaks it.
   {
@@ -307,19 +307,22 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [...finalize(pathRedirects), ...legacyHostRedirects];
   },
-  // Proxy Firebase Auth handler so authDomain can be www.explora-school.es
-  // (Google then shows that domain instead of *.firebaseapp.com).
+  // Auth helper proxies. init.json is served by Next (Firebase Hosting is not set up).
   async rewrites() {
-    return [
-      {
-        source: "/__/auth/:path*",
-        destination: `https://${firebaseHostingDomain}/__/auth/:path*`,
-      },
-      {
-        source: "/__/firebase/init.json",
-        destination: `https://${firebaseHostingDomain}/__/firebase/init.json`,
-      },
-    ];
+    return {
+      beforeFiles: [
+        {
+          source: "/__/firebase/init.json",
+          destination: "/api/firebase-init",
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/__/auth/:path*",
+          destination: `https://${firebaseHostingDomain}/__/auth/:path*`,
+        },
+      ],
+    };
   },
   async headers() {
     return [

@@ -172,6 +172,16 @@ export function GoogleAuthCard({
     if (!consumeRedirectOnMount) return;
     let cancelled = false;
 
+    function clearStaleOauthStorage() {
+      try {
+        for (const key of Object.keys(sessionStorage)) {
+          if (key.startsWith("firebase:")) sessionStorage.removeItem(key);
+        }
+      } catch {
+        /* ignore storage errors */
+      }
+    }
+
     async function consumeRedirect() {
       const auth = getFirebaseAuth();
       if (!auth) {
@@ -182,8 +192,20 @@ export function GoogleAuthCard({
         return;
       }
 
+      // Incomplete custom-domain OAuth leaves firebase:oauthHelperState and hangs getRedirectResult.
+      let hasStaleOauth = false;
       try {
-        // Incomplete OAuth redirects can leave firebase:oauthHelperState and hang forever.
+        hasStaleOauth = Boolean(sessionStorage.getItem("firebase:oauthHelperState"));
+      } catch {
+        hasStaleOauth = false;
+      }
+      if (hasStaleOauth) {
+        clearStaleOauthStorage();
+        if (!cancelled) setPhase("ready");
+        return;
+      }
+
+      try {
         let timedOut = false;
         const result = await Promise.race([
           getRedirectResult(auth),
@@ -191,19 +213,10 @@ export function GoogleAuthCard({
             window.setTimeout(() => {
               timedOut = true;
               resolve(null);
-            }, 8_000);
+            }, 2_500);
           }),
         ]);
-        if (timedOut) {
-          try {
-            sessionStorage.removeItem("firebase:oauthHelperState");
-            for (const key of Object.keys(sessionStorage)) {
-              if (key.startsWith("firebase:")) sessionStorage.removeItem(key);
-            }
-          } catch {
-            /* ignore storage errors */
-          }
-        }
+        if (timedOut) clearStaleOauthStorage();
         if (result?.user) {
           if (!cancelled) setPhase("verifying");
           const phone = requestPhone ? await phoneFromGoogleAccount(result) : "";
@@ -211,6 +224,7 @@ export function GoogleAuthCard({
           return;
         }
       } catch (redirectError) {
+        clearStaleOauthStorage();
         if (!cancelled) {
           setError(
             redirectError instanceof Error
@@ -239,6 +253,14 @@ export function GoogleAuthCard({
       setError(firebaseMissing);
       setPhase("ready");
       return;
+    }
+
+    try {
+      for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith("firebase:")) sessionStorage.removeItem(key);
+      }
+    } catch {
+      /* ignore */
     }
 
     function createProvider(includePhone: boolean) {
