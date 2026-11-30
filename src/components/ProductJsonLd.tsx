@@ -49,15 +49,26 @@ export function ProductJsonLd({ locale, productId }: ProductJsonLdProps) {
   }
 
   const visibleReviews = getFeaturedReviews().slice(0, 3);
+  // Service (not Product) — lesson packages are not Merchant Center retail items.
+  // Product/@type was triggering Search Console “Fichas de comerciantes” noise.
   const data = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${url}#product`,
+    "@type": "Service",
+    "@id": `${url}#service`,
     name,
     description: productOfferSummary(locale, productId),
     image: imagePath,
-    sku: product.id,
     url,
+    serviceType: pickLocale(locale, "Clases de nieve", "Snow sports lessons"),
+    provider: {
+      "@type": "SportsActivityLocation",
+      name: site.name,
+      url: getSiteUrl(),
+    },
+    areaServed: {
+      "@type": "Place",
+      name: "Sierra Nevada, Granada",
+    },
     brand: {
       "@type": "Brand",
       name: site.name,

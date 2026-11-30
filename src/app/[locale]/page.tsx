@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: "/",
     title: pickLocale(
       locale,
-      "Esquí, snowboard y telemark en Sierra Nevada",
-      "Ski, snowboard and telemark in Sierra Nevada",
+      "Clases de esquí y snowboard en Sierra Nevada",
+      "Ski and snowboard lessons in Sierra Nevada",
     ),
     description: pickLocale(locale, site.homeMetaDescriptionEs, site.homeMetaDescriptionEn),
     ogImage: "/images/stock/hero.jpg",

@@ -183,7 +183,13 @@ export function GoogleAuthCard({
       }
 
       try {
-        const result = await getRedirectResult(auth);
+        // Incomplete OAuth redirects can leave firebase:oauthHelperState and hang forever.
+        const result = await Promise.race([
+          getRedirectResult(auth),
+          new Promise<null>((resolve) => {
+            window.setTimeout(() => resolve(null), 8_000);
+          }),
+        ]);
         if (result?.user) {
           if (!cancelled) setPhase("verifying");
           const phone = requestPhone ? await phoneFromGoogleAccount(result) : "";

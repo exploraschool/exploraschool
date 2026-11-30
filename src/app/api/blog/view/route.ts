@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ ok: false }, { status: 400 });
 
   const post = await resolvePublicBlogPost(parsed.data.slug);
-  if (!post) return NextResponse.json({ ok: false }, { status: 404 });
+  if (!post || post.kind !== "guide") return NextResponse.json({ ok: false }, { status: 404 });
 
   try {
     await incrementBlogView(parsed.data.slug);

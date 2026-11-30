@@ -85,6 +85,7 @@ export function paginateBlogCards(
 export async function resolvePublicBlogPost(slug: string): Promise<
   | { kind: "guide"; post: BlogPost }
   | { kind: "redirect"; href: import("@/i18n/pathnames").AppPathname }
+  | { kind: "removed-affiliate" }
   | null
 > {
   const editorial = getBlogPost(slug);
@@ -93,5 +94,6 @@ export async function resolvePublicBlogPost(slug: string): Promise<
     if (seo.redirectTo) return { kind: "redirect", href: seo.redirectTo };
     return { kind: "guide", post: editorial };
   }
-  return null;
+  // Former Amazon affiliate product posts — redirect to a relevant guide.
+  return { kind: "removed-affiliate" };
 }

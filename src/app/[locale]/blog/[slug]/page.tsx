@@ -23,6 +23,7 @@ import {
   headingsFromMarkdown,
   inferBlogDiscipline,
 } from "@/lib/blog-article";
+import { removedAffiliateDestination } from "@/data/removed-affiliate-blog";
 import type { Metadata } from "next";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -42,9 +43,8 @@ export const maxDuration = 60;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const resolved = await resolvePublicBlogPost(slug);
-  if (!resolved) notFound();
-  if (resolved.kind === "redirect") {
-    return {};
+  if (!resolved || resolved.kind === "redirect" || resolved.kind === "removed-affiliate") {
+    return { robots: { index: false, follow: true } };
   }
   const post = resolved.post;
   const canonicalSlug = publicEditorialSlug(post.slug, locale);
@@ -76,6 +76,10 @@ export default async function BlogPostPage({ params }: Props) {
 
   if (resolved.kind === "redirect") {
     permanentRedirect(localizedPath(locale, resolved.href));
+  }
+
+  if (resolved.kind === "removed-affiliate") {
+    permanentRedirect(localizedPath(locale, removedAffiliateDestination(slug, locale)));
   }
 
   if (resolved.kind !== "guide") notFound();
