@@ -5,7 +5,6 @@ import { pickLocale } from "@/lib/locale";
 import { media } from "@/lib/media";
 import { FULL_DAY_HOURLY_EUR } from "@/lib/lesson-pricing";
 import { getProductOfferRange } from "@/lib/product-offer";
-import { tripAdvisorSummary } from "@/data/reviews";
 import {
   disciplinePath,
   homeUrl,
@@ -158,13 +157,7 @@ export function JsonLd({ locale }: JsonLdProps) {
         closes: "20:00",
       },
       priceRange: `€${FULL_DAY_HOURLY_EUR}/h`,
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: tripAdvisorSummary.rating,
-        reviewCount: tripAdvisorSummary.reviewCount,
-        bestRating: 5,
-        worstRating: 1,
-      },
+      // No self-serving AggregateRating on LocalBusiness — Google rejects it for review snippets.
       sameAs,
       knowsLanguage: ["es", "en"],
       contactPoint: {

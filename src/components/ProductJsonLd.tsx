@@ -1,5 +1,4 @@
 import { getProductBySlug } from "@/data/products";
-import { getFeaturedReviews } from "@/data/reviews";
 import { site } from "@/data/site";
 import { pickLocale } from "@/lib/locale";
 import { productOfferSummary } from "@/lib/product-landing-copy";
@@ -48,9 +47,8 @@ export function ProductJsonLd({ locale, productId }: ProductJsonLdProps) {
     offers.priceValidUntil = priceValidUntil();
   }
 
-  const visibleReviews = getFeaturedReviews().slice(0, 3);
-  // Service (not Product) — lesson packages are not Merchant Center retail items.
-  // Product/@type was triggering Search Console “Fichas de comerciantes” noise.
+  // Service only — Google Review snippets do not allow AggregateRating/Review on Service
+  // (GSC: invalid parent_node). Keep testimonials as visible HTML; stars come from TripAdvisor / GBP.
   const data = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -73,25 +71,6 @@ export function ProductJsonLd({ locale, productId }: ProductJsonLdProps) {
       "@type": "Brand",
       name: site.name,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: site.tripAdvisor.rating,
-      reviewCount: site.tripAdvisor.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    review: visibleReviews.map((review) => ({
-      "@type": "Review",
-      reviewBody: pickLocale(locale, review.textEs, review.textEn),
-      datePublished: review.date,
-      author: { "@type": "Person", name: review.author },
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: 5,
-        bestRating: 5,
-        worstRating: 1,
-      },
-    })),
     offers,
   };
 
