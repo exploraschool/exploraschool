@@ -31,15 +31,25 @@ export default async function CookiesPage({ params }: Props) {
       <div className="container-page max-w-3xl prose-page">
         <h1>{pickLocale(locale, "Política de cookies", "Cookie policy")}</h1>
         <p className="text-sm text-muted">
-          {pickLocale(locale, "Última actualización: 4 de septiembre de 2026.", "Last updated: 4 September 2026.")}
+          {pickLocale(
+            locale,
+            `Última actualización: ${site.legalUpdated.es}.`,
+            `Last updated: ${site.legalUpdated.en}.`,
+          )}
         </p>
 
         <p>
           {pickLocale(
             locale,
-            "Este sitio usa cookies y almacenamiento local. Las esenciales hacen funcionar el idioma, la reserva y el inicio de sesión. Google Analytics 4 solo se carga si aceptas la analítica.",
-            "This site uses cookies and local storage. Essential ones make language, booking and sign-in work. Google Analytics 4 loads only if you accept analytics.",
+            `Este sitio, operado bajo el nombre comercial ${site.legalName}, usa cookies y almacenamiento local. Las esenciales hacen funcionar el idioma, la reserva y el inicio de sesión. Google Analytics 4 solo se carga si aceptas la analítica. La identificación de quien ha realizado la web y las condiciones de uso están en el `,
+            `This site, operated under the trade name ${site.legalName}, uses cookies and local storage. Essential ones make language, booking and sign-in work. Google Analytics 4 loads only if you accept analytics. Identification of the person who created the website, and the terms of use, are in the `,
           )}
+          <Link href="/aviso-legal">{pickLocale(locale, "aviso legal", "legal notice")}</Link>
+          {pickLocale(locale, ". El tratamiento de datos personales se explica en la ", ". Personal data processing is explained in the ")}
+          <Link href="/politica-de-privacidad">
+            {pickLocale(locale, "política de privacidad", "privacy policy")}
+          </Link>
+          .
         </p>
 
         <h2>{pickLocale(locale, "Tu elección", "Your choice")}</h2>

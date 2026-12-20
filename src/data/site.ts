@@ -37,10 +37,18 @@ export type LegalOwner = {
   email: string;
 };
 
+export type LegalUpdated = {
+  iso: string;
+  es: string;
+  en: string;
+};
+
 export type SiteConfig = {
   name: string;
   legalName: string;
+  /** Datos de quien ha realizado y mantiene el sitio web (LSSI). No es el titular de la actividad. */
   legalOwner: LegalOwner;
+  legalUpdated: LegalUpdated;
   domain: string;
   foundedYear: number;
   /** Año aproximado en que el equipo empezó a ejercer como instructores (antes de fundar Explora). */
@@ -103,6 +111,11 @@ export const site: SiteConfig = {
     phone: "+34617354031",
     phoneDisplay: "+34 617 354 031",
     email: "alemv.mlg@gmail.com",
+  },
+  legalUpdated: {
+    iso: "2026-12-01",
+    es: "1 de diciembre de 2026",
+    en: "1 December 2026",
   },
   domain: getSiteUrl(),
   foundedYear: 2010,

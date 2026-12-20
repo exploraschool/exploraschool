@@ -87,6 +87,10 @@ export const pathnames = {
     es: "/politica-de-cookies",
     en: "/cookie-policy",
   },
+  "/politica-de-cancelacion": {
+    es: "/politica-de-cancelacion",
+    en: "/cancellation-policy",
+  },
   "/equipo": "/equipo",
   "/equipo/[slug]": "/equipo/[slug]",
 } as const;

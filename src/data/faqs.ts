@@ -377,11 +377,36 @@ You can:
 > For lessons, a helmet is the safer choice.`,
   },
   {
+    id: "cancelacion",
+    category: "reservas",
+    sortOrder: 6.5,
+    questionEs: "¿Cuál es la política de cancelación?",
+    answerEs: `Hasta 15 días antes del inicio: reembolso del 100 % de la señal, o cambio de fechas gratuito.
+
+Entre 14 y 7 días: reembolso del 50 % de la señal.
+
+Menos de 7 días: no reembolsable, porque los instructores quedan reservados para tu familia.
+
+Si la estación cierra por mal tiempo o fuerza mayor, se reembolsa o se reprograma el 100 % de las clases no disfrutadas.
+
+Detalle completo: [política de cancelación](/politica-de-cancelacion).`,
+    questionEn: "What is the cancellation policy?",
+    answerEn: `Up to 15 days before start: 100% refund of the deposit, or a free date change.
+
+Between 14 and 7 days: 50% refund of the deposit.
+
+Less than 7 days: non-refundable, because instructors are reserved for your family.
+
+If the resort closes due to weather or force majeure, 100% of unused lessons are refunded or rescheduled.
+
+Full details: [cancellation policy](/politica-de-cancelacion).`,
+  },
+  {
     id: "cierre-estacion",
     category: "clase",
     sortOrder: 9,
     questionEs: "¿Qué ocurre si cierra la estación?",
-    answerEs: `Si Cetursa cierra de forma obligatoria, la clase se suspende y te devolvemos el importe.
+    answerEs: `Si Sierra Nevada cierra por mal tiempo o fuerza mayor, se reembolsa o se reprograma el 100 % de las clases no disfrutadas. Ver la [política de cancelación](/politica-de-cancelacion).
 
 Si solo se retrasa la apertura:
 1. Esperamos la hora oficial de apertura
@@ -390,7 +415,7 @@ Si solo se retrasa la apertura:
 
 > Así llegas al punto de encuentro sin ir a la carrera.`,
     questionEn: "What happens if the resort closes?",
-    answerEn: `If Cetursa closes the resort mandatorily, the lesson is cancelled and you get a full refund.
+    answerEn: `If Sierra Nevada closes due to adverse weather or force majeure, 100% of unused lessons are refunded or rescheduled. See the [cancellation policy](/politica-de-cancelacion).
 
 If opening is only delayed:
 1. We wait for the official opening time

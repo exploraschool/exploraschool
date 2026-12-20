@@ -79,17 +79,16 @@ export function JsonLd({ locale }: JsonLdProps) {
       foundingDate: String(site.foundedYear),
       email: site.email,
       telephone: site.phone,
-      taxID: site.legalOwner.nif,
-      legalName: site.legalOwner.name,
+      legalName: site.legalName,
       sameAs,
       description: tagline,
       address: {
         "@type": "PostalAddress",
-        streetAddress: site.legalOwner.streetAddress,
-        addressLocality: site.legalOwner.locality,
-        addressRegion: site.legalOwner.region,
-        postalCode: site.legalOwner.postalCode,
-        addressCountry: "ES",
+        streetAddress: site.nap.streetAddress,
+        addressLocality: site.nap.addressLocality,
+        addressRegion: site.nap.addressRegion,
+        postalCode: site.nap.postalCode,
+        addressCountry: site.nap.addressCountry,
       },
       contactPoint: [
         {

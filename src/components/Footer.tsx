@@ -46,6 +46,7 @@ export async function Footer() {
         { href: "/aviso-legal", label: t("avisoLegal") },
         { href: "/politica-de-privacidad", label: t("privacidad") },
         { href: "/politica-de-cookies", label: t("cookies") },
+        { href: "/politica-de-cancelacion", label: t("cancelacion") },
       ],
       note: t("vat"),
       noteSecondary: t("cetursa"),

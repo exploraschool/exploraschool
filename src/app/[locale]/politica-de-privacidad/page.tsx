@@ -31,39 +31,43 @@ export default async function PrivacidadPage({ params }: Props) {
       <div className="container-page max-w-3xl prose-page">
         <h1>{pickLocale(locale, "Política de privacidad", "Privacy policy")}</h1>
         <p className="text-sm text-muted">
-          {pickLocale(locale, "Última actualización: 15 de octubre de 2026.", "Last updated: 15 October 2026.")}
+          {pickLocale(
+            locale,
+            `Última actualización: ${site.legalUpdated.es}.`,
+            `Last updated: ${site.legalUpdated.en}.`,
+          )}
         </p>
 
         <h2>{pickLocale(locale, "Responsable", "Controller")}</h2>
         <p>
           {pickLocale(
             locale,
-            `El responsable del tratamiento es ${site.legalOwner.name}, quien ejerce la actividad bajo el nombre comercial ${site.legalName}.`,
-            `The data controller is ${site.legalOwner.name}, trading as ${site.legalName}.`,
+            `El responsable del tratamiento es el equipo de ${site.legalName}, asociación de instructores autónomos que opera bajo ese nombre comercial. Cada instructor trata los datos de la clase que imparte en lo necesario para prestar el servicio y cumplir sus obligaciones.`,
+            `The data controller is the ${site.legalName} team, an association of self-employed instructors operating under that trade name. Each instructor processes the data of the lesson they teach, as needed to provide the service and meet their obligations.`,
           )}
         </p>
+        <p>
+          {pickLocale(
+            locale,
+            `Este sitio web ha sido realizado por ${site.legalOwner.name}. Sus datos identificativos figuran en el `,
+            `This website was created by ${site.legalOwner.name}. Their identifying details are listed in the `,
+          )}
+          <Link href="/aviso-legal">{pickLocale(locale, "aviso legal", "legal notice")}</Link>
+          .
+        </p>
         <ul>
-          <li>
-            {pickLocale(locale, "NIF: ", "Tax ID (NIF): ")}
-            {site.legalOwner.nif}
-          </li>
-          <li>
-            {pickLocale(locale, "Domicilio: ", "Address: ")}
-            {`${site.legalOwner.streetAddress}, ${site.legalOwner.postalCode} ${site.legalOwner.locality} (${site.legalOwner.region})`}
-          </li>
-          <li>
-            {pickLocale(locale, "Email: ", "Email: ")}
-            <a href={`mailto:${site.legalOwner.email}`}>{site.legalOwner.email}</a>
-          </li>
-          <li>
-            {pickLocale(locale, "Teléfono: ", "Phone: ")}
-            <a href={`tel:${site.legalOwner.phone}`}>{site.legalOwner.phoneDisplay}</a>
-          </li>
           <li>
             {pickLocale(locale, "Reservas y ejercicio de derechos: ", "Bookings and data rights: ")}
             <a href={`mailto:${site.email}`}>{site.email}</a>
             {" · "}
             <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+          </li>
+          <li>
+            {pickLocale(
+              locale,
+              "Punto de encuentro: estación de esquí de Sierra Nevada, Borreguiles, Pradollano (18196).",
+              "Meeting point: Sierra Nevada ski resort, Borreguiles, Pradollano (18196).",
+            )}
           </li>
           <li>
             {pickLocale(locale, "Web: ", "Website: ")}
@@ -83,8 +87,8 @@ export default async function PrivacidadPage({ params }: Props) {
           <li>
             {pickLocale(
               locale,
-              "Reservas: datos de contacto, fechas, disciplina, número de personas, instructor preferido y notas. Base: ejecución del servicio de clases. No hay pago online en la web. Con esos mismos datos guardamos un registro interno para gestionar la solicitud. No se usa para publicidad ni boletines.",
-              "Bookings: contact details, dates, discipline, group size, preferred instructor and notes. Basis: performing the lesson service. There is no online payment on the website. We keep an internal record of the same details to manage the request. It is not used for advertising or newsletters.",
+              "Reservas: datos de contacto, fechas, disciplina, número de personas, instructor preferido y notas. Base: ejecución del servicio de clases. No hay pago online en la web. Con esos mismos datos guardamos un registro interno para gestionar la solicitud. El instructor asignado recibe los datos necesarios para impartir la clase y contactarte ese día. No se usa para publicidad ni boletines.",
+              "Bookings: contact details, dates, discipline, group size, preferred instructor and notes. Basis: performing the lesson service. There is no online payment on the website. We keep an internal record of the same details to manage the request. The assigned instructor receives the data needed to teach the lesson and contact you that day. It is not used for advertising or newsletters.",
             )}
           </li>
           <li>
@@ -134,8 +138,8 @@ export default async function PrivacidadPage({ params }: Props) {
         <p>
           {pickLocale(
             locale,
-            "No vendemos tus datos. Los usamos para dar el servicio y, cuando hace falta, estos proveedores:",
-            "We do not sell your data. We use it to deliver the service and, where needed, these providers:",
+            "No vendemos tus datos. Los usamos para dar el servicio. El instructor autónomo asignado los recibe para impartir la clase. Cuando hace falta, también intervienen estos proveedores:",
+            "We do not sell your data. We use it to deliver the service. The assigned self-employed instructor receives it in order to teach the lesson. Where needed, these providers are also involved:",
           )}
         </p>
         <ul>

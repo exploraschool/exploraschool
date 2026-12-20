@@ -481,6 +481,10 @@ export function BookingCheckout() {
                   <Link href="/politica-de-privacidad" className="font-medium text-hielo underline">
                     {t("privacyLink")}
                   </Link>
+                  {t("privacyAnd")}{" "}
+                  <Link href="/politica-de-cancelacion" className="font-medium text-hielo underline">
+                    {t("cancellationLink")}
+                  </Link>
                 </span>
               </label>
 

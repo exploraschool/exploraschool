@@ -129,6 +129,7 @@ const seoRedirects: Redirect[] = [
   { source: "/en/aviso-legal", destination: "/en/legal-notice", permanent: true },
   { source: "/en/politica-de-privacidad", destination: "/en/privacy-policy", permanent: true },
   { source: "/en/politica-de-cookies", destination: "/en/cookie-policy", permanent: true },
+  { source: "/en/politica-de-cancelacion", destination: "/en/cancellation-policy", permanent: true },
   { source: "/en/cuenta", destination: "/en/account", permanent: true },
   { source: "/en/cuenta/bienvenida", destination: "/en/account/welcome", permanent: true },
   { source: "/clases/freeride-freestyle", destination: "/clases-de-esqui", permanent: true },

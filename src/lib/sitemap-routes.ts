@@ -40,6 +40,7 @@ const STATIC_ROUTES: SitemapRoute[] = [
   { path: "/aviso-legal", changeFrequency: "yearly", priority: 0.3 },
   { path: "/politica-de-privacidad", changeFrequency: "yearly", priority: 0.3 },
   { path: "/politica-de-cookies", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/politica-de-cancelacion", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 function disciplineRoutes(): SitemapRoute[] {
