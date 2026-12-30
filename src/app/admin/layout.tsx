@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <DocumentShell lang="es">
+    <DocumentShell lang="es" analytics={false}>
       <div className="min-h-screen bg-nieve text-pizarra">{children}</div>
     </DocumentShell>
   );

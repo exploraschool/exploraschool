@@ -4,6 +4,7 @@ import { media } from "@/lib/media";
 import { pickLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { SalesPathBar } from "@/components/SalesPathBar";
 import type { Metadata } from "next";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -49,17 +50,20 @@ export default async function ReservaPage({ params }: Props) {
       />
       <section className="section-padding pb-8 sm:pb-12">
         <div className="container-page">
-          <div className="mb-8 max-w-2xl">
+          <div className="mb-6 max-w-2xl">
             <h1 className="page-title">
-              {pickLocale(locale, "Tu reserva", "Your booking")}
+              {pickLocale(locale, "Reserva tus clases", "Book your lessons")}
             </h1>
             <p className="page-lead mt-3">
               {pickLocale(
                 locale,
-                "Revisa las clases, completa los datos y envía la solicitud.",
-                "Review your lessons, fill in the details and send the request.",
+                "Elige clase, fecha y personas. Enviamos la solicitud sin pago por adelantado y te confirmamos por email.",
+                "Choose lesson, date and group size. Send the request with no upfront payment and we confirm by email.",
               )}
             </p>
+          </div>
+          <div className="mb-8">
+            <SalesPathBar locale={locale} />
           </div>
           <BookingCheckout />
         </div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { FooterNavGroups } from "@/components/FooterNavGroups";
 import { media } from "@/lib/media";
+import { PhoneWhatsAppLink } from "@/components/PhoneWhatsAppLink";
 import { site } from "@/data/site";
 import { pickLocale } from "@/lib/locale";
 
@@ -84,9 +85,7 @@ export async function Footer() {
         </div>
 
         <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-nieve/85">
-          <a href={`tel:${site.phone}`} className="transition hover:text-oro-light">
-            {site.phoneDisplay}
-          </a>
+          <PhoneWhatsAppLink className="transition hover:text-oro-light" />
           <span className="text-nieve/25" aria-hidden>
             ·
           </span>

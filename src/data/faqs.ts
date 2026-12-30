@@ -112,7 +112,7 @@ export const faqs: Faq[] = [
 
 Si te va mejor hablar con nosotros:
 - [WhatsApp](${site.whatsappUrl})
-- [${site.phoneDisplay}](tel:${site.phone})
+- [${site.phoneDisplay}](${site.whatsappUrl})
 - [${site.email}](mailto:${site.email})
 
 Respondemos de 9:00 a 20:00.`,
@@ -125,7 +125,7 @@ Respondemos de 9:00 a 20:00.`,
 
 If you would rather talk to us:
 - [WhatsApp](${site.whatsappUrl})
-- [${site.phoneDisplay}](tel:${site.phone})
+- [${site.phoneDisplay}](${site.whatsappUrl})
 - [${site.email}](mailto:${site.email})
 
 We reply from 9:00 am to 8:00 pm.`,
@@ -433,7 +433,7 @@ If opening is only delayed:
 
 Si hay un imprevisto grave de tráfico o aparcamiento, avísanos al momento:
 - [WhatsApp](${site.whatsappUrl})
-- [${site.phoneDisplay}](tel:${site.phone})
+- [${site.phoneDisplay}](${site.whatsappUrl})
 
 > La regla de 90 minutos evita casi todos estos apuros.`,
     questionEn: "What happens if I arrive late?",
@@ -441,7 +441,7 @@ Si hay un imprevisto grave de tráfico o aparcamiento, avísanos al momento:
 
 If traffic or parking goes seriously wrong, message us straight away:
 - [WhatsApp](${site.whatsappUrl})
-- [${site.phoneDisplay}](tel:${site.phone})
+- [${site.phoneDisplay}](${site.whatsappUrl})
 
 > The 90-minute rule avoids almost all of these scrambles.`,
   },

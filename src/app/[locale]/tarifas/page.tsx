@@ -9,6 +9,8 @@ import { pickLocale } from "@/lib/locale";
 import { FULL_DAY_HOURLY_EUR } from "@/lib/lesson-pricing";
 import { buildPageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { SalesPathBar } from "@/components/SalesPathBar";
+import { FunnelPageView } from "@/components/FunnelPageView";
 import type { Metadata } from "next";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -43,11 +45,16 @@ export default async function TarifasPage({ params }: Props) {
         locale={locale}
         items={[{ name: pickLocale(locale, "Tarifas", "Rates"), path: "/tarifas" }]}
       />
+      <FunnelPageView event="view_rates" path="/tarifas" />
       <PageHeader
         className="!pb-4 sm:!pb-6 md:!pb-8"
         title={pickLocale(locale, "Tarifas de clases en Sierra Nevada", "Lesson rates in Sierra Nevada")}
         description={pickLocale(locale, TARIFAS_HUB_AEO.leadEs, TARIFAS_HUB_AEO.leadEn)}
       />
+
+      <div className="container-page pb-4 sm:pb-6">
+        <SalesPathBar locale={locale} showRates={false} />
+      </div>
 
       <section className="section-padding pt-3 sm:pt-5 md:pt-7">
         <div className="container-page">

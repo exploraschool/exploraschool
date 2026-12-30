@@ -58,9 +58,9 @@ export const mainDisciplines: Discipline[] = [
     nameEs: "Esquí alpino",
     nameEn: "Alpine skiing",
     descriptionEs:
-      `Clases de esquí en Sierra Nevada desde ${FULL_DAY_HOURLY_EUR} €/h en Full Day. De 1 a 8 participantes, todas las edades y niveles. Instructores titulados.`,
+      `Clases de esquí en Sierra Nevada desde ${FULL_DAY_HOURLY_EUR} €/h en Full Day. De 1 a 8 personas. Instructores titulados. Reserva online.`,
     descriptionEn:
-      `Ski lessons in Sierra Nevada from €${FULL_DAY_HOURLY_EUR}/h on a Full Day. Groups of 1 to 8, all ages and levels. Qualified instructors.`,
+      `Ski lessons in Sierra Nevada from €${FULL_DAY_HOURLY_EUR}/h on a Full Day. Groups of 1 to 8. Qualified instructors. Book online.`,
     image: "/images/stock/discipline-esqui-pista.jpg",
     sortOrder: 1,
   },
@@ -70,9 +70,9 @@ export const mainDisciplines: Discipline[] = [
     nameEs: "Snowboard",
     nameEn: "Snowboard",
     descriptionEs:
-      `Clases de snowboard en Sierra Nevada desde ${FULL_DAY_HOURLY_EUR} €/h en Full Day. Curso colectivo desde ${CURSO_COLECTIVO_FROM_EUR} € (3 h, mínimo 4 personas). Instructores especializados.`,
+      `Clases de snowboard en Sierra Nevada desde ${FULL_DAY_HOURLY_EUR} €/h en Full Day. Curso colectivo desde ${CURSO_COLECTIVO_FROM_EUR} €. Instructores especializados. Reserva online.`,
     descriptionEn:
-      `Snowboard lessons in Sierra Nevada from €${FULL_DAY_HOURLY_EUR}/h on a Full Day. Group course from €${CURSO_COLECTIVO_FROM_EUR} (3 h, minimum 4 people). Specialist instructors.`,
+      `Snowboard lessons in Sierra Nevada from €${FULL_DAY_HOURLY_EUR}/h on a Full Day. Group course from €${CURSO_COLECTIVO_FROM_EUR}. Specialist instructors. Book online.`,
     image: "/images/stock/discipline-snowboard.jpg",
     sortOrder: 2,
   },

@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { site } from "@/data/site";
 import { pickLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
+import { PhoneWhatsAppLink } from "@/components/PhoneWhatsAppLink";
 import { Link } from "@/i18n/routing";
 import type { Metadata } from "next";
 
@@ -55,7 +56,7 @@ export default async function AvisoLegalPage({ params }: Props) {
             {pickLocale(locale, "Reservas y atención: ", "Bookings and enquiries: ")}
             <a href={`mailto:${site.email}`}>{site.email}</a>
             {" · "}
-            <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+            <PhoneWhatsAppLink />
           </li>
           <li>
             {pickLocale(

@@ -134,12 +134,12 @@ export const EDITORIAL_SEO: Record<string, EditorialSeo> = {
       "como-elegir-gafas-esqui-snowboard",
       "las-10-mejores-gafas-para-esquiar-o-hacer-snowboard-en-sierra-nevada",
     ],
-    seoTitleEs: "Gafas de esquí y snowboard para Sierra Nevada",
+    seoTitleEs: "Gafas de esquí en Sierra Nevada",
     seoTitleEn: "Ski goggles for Sierra Nevada",
     seoDescriptionEs:
-      "Cómo elegir gafas de esquí y snowboard para Sierra Nevada: lentes, categoría, ajuste y cuidados para sol, niebla y ventisca.",
+      "Cómo elegir gafas de esquí o snowboard en Sierra Nevada: lentes, antivaho y ajuste. Luego reserva clase con instructor titulado.",
     seoDescriptionEn:
-      "How to choose ski and snowboard goggles for Sierra Nevada: lenses, category, fit and care for sun, fog and wind.",
+      "How to choose ski or snowboard goggles for Sierra Nevada: lenses, anti-fog and fit. Then book a lesson with a qualified instructor.",
   },
   "esquiar-en-familia-sierra-nevada": {
     slug: "esquiar-en-familia-sierra-nevada",

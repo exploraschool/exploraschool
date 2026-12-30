@@ -246,14 +246,17 @@ const firebaseHostingDomain =
     ? `${process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID}.firebaseapp.com`
     : "exploraschool-9ea82.firebaseapp.com";
 
-/** Next.js / GA still need inline scripts; Firebase + Google Auth need their origins. */
+const isDev = process.env.NODE_ENV === "development";
+
+/** Next.js / GA still need inline scripts; Firebase + Google Auth need their origins.
+ *  React uses eval() only in development for reconstructing server error stacks. */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://apis.google.com https://*.firebaseapp.com https://www.googleapis.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://apis.google.com https://*.firebaseapp.com https://www.googleapis.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",

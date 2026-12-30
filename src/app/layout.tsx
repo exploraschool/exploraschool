@@ -19,6 +19,9 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   ...spanishDefaults,
   metadataBase: new URL(getSiteUrl()),
+  formatDetection: {
+    telephone: false,
+  },
   ...(googleSiteVerification
     ? { verification: { google: googleSiteVerification } }
     : {}),

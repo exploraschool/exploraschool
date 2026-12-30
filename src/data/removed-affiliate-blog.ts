@@ -17,6 +17,8 @@ export const REMOVED_AFFILIATE_BLOG_DESTINATIONS: Record<string, RemovedAffiliat
   // Goggles / eyewear
   "oho-sunshine-4k-camera-smart-ski-goggles": "gafas",
   "gafas-esqui-oho-sunshine-camara-4k": "gafas",
+  "gafas-oakley-flight-deck-xm": "gafas",
+  "oakley-flight-deck-xm-goggles": "gafas",
   "back-protector-poc-spine-vpd-air-vest": "seguridad",
   "poc-fornix-mips-casco-esqui": "seguridad",
   "mammut-barryvox-light-package-snow-safety-kit": "seguridad",
@@ -29,6 +31,7 @@ export const REMOVED_AFFILIATE_BLOG_DESTINATIONS: Record<string, RemovedAffiliat
   "thermrup-heated-insoles": "que-llevar",
   "base-layer-merino-tech-merino-wool-men": "que-llevar",
   "merino-tech-review": "que-llevar",
+  "ropa-termica-merino-tech-lana-merino-hombre": "que-llevar",
   "helly-hansen-swift-ht-manoplas": "que-llevar",
   "helly-hansen-swift-ht-mittens": "que-llevar",
   "protector-labial-spf-esqui": "que-llevar",

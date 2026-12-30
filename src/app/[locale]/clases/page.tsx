@@ -8,6 +8,7 @@ import { media } from "@/lib/media";
 import { pickLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { SalesPathBar } from "@/components/SalesPathBar";
 import type { Metadata } from "next";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: "/clases",
     title: pickLocale(
       locale,
-      "Clases de esquí y snowboard Sierra Nevada",
-      "Ski and snowboard lessons Sierra Nevada",
+      "Reservar clases en Sierra Nevada",
+      "Book lessons in Sierra Nevada",
     ),
     description: pickLocale(
       locale,
@@ -44,9 +45,17 @@ export default async function ClasesPage({ params }: Props) {
       />
       <PageHeader
         className="!pb-4 sm:!pb-6 md:!pb-8"
-        title={pickLocale(locale, "Elige tu clase", "Choose your lesson")}
+        title={pickLocale(
+          locale,
+          "Clases en Sierra Nevada: elige tu formato",
+          "Lessons in Sierra Nevada: choose your format",
+        )}
         description={pickLocale(locale, CLASES_HUB_AEO.leadEs, CLASES_HUB_AEO.leadEn)}
       />
+
+      <div className="container-page pb-4 sm:pb-6">
+        <SalesPathBar locale={locale} />
+      </div>
 
       <section className="pb-8 pt-3 sm:pb-10 sm:pt-5 md:pb-12 md:pt-7 lg:pb-16">
         <div className="container-page">

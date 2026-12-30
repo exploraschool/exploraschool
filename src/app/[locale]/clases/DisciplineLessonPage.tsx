@@ -14,6 +14,7 @@ import { Link } from "@/i18n/routing";
 import { pickLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { SalesPathBar } from "@/components/SalesPathBar";
 import { disciplinePath } from "@/lib/seo-urls";
 import type { Metadata } from "next";
 
@@ -43,11 +44,11 @@ const SEO_TITLES: Record<string, { es: string; en: string }> = {
 };
 
 const PAGE_TITLES: Record<string, { es: string; en: string }> = {
-  esqui: { es: "Clases de esquí", en: "Ski lessons" },
-  snowboard: { es: "Clases de snowboard", en: "Snowboard lessons" },
+  esqui: { es: "Clases de esquí en Sierra Nevada", en: "Ski lessons in Sierra Nevada" },
+  snowboard: { es: "Clases de snowboard en Sierra Nevada", en: "Snowboard lessons in Sierra Nevada" },
   telemark: { es: "Clases de telemark", en: "Telemark lessons" },
   "esqui-adaptado": { es: "Esquí adaptado", en: "Adaptive skiing" },
-  ninos: { es: "Clases para niños", en: "Kids lessons" },
+  ninos: { es: "Clases para niños en Sierra Nevada", en: "Kids lessons in Sierra Nevada" },
 };
 
 export async function disciplineMetadata(locale: string, id: MainDisciplineId): Promise<Metadata> {
@@ -139,9 +140,17 @@ export async function DisciplineLessonPage({
                 </Link>
               </p>
             ) : null}
-            <a href="#clases-disponibles" className="btn-primary mt-8 inline-flex !w-auto">
-              {pickLocale(locale, "Ver clases disponibles", "View available lessons")}
-            </a>
+            <div className="mt-8 flex flex-wrap gap-2">
+              <a href="#clases-disponibles" className="btn-primary inline-flex !w-auto">
+                {pickLocale(locale, "Ver clases y reservar", "See lessons and book")}
+              </a>
+              <Link href="/reserva" className="btn-secondary inline-flex !w-auto">
+                {pickLocale(locale, "Ir a mi reserva", "Go to my booking")}
+              </Link>
+            </div>
+            <div className="mt-5">
+              <SalesPathBar locale={locale} />
+            </div>
           </div>
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl shadow-xl">
             <Image

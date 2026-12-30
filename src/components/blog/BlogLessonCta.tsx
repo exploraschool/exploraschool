@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { BlogDisciplineCta } from "@/lib/blog-article";
 import { localizedHref } from "@/lib/blog-article";
 import { pickLocale } from "@/lib/locale";
+import { site } from "@/data/site";
 
 export function BlogLessonCta({
   locale,
@@ -48,6 +49,17 @@ export function BlogLessonCta({
             <Link href={localizedHref(locale, "/reserva")} className="btn-secondary !w-auto">
               {pickLocale(locale, "Reservar en Sierra Nevada", "Book in Sierra Nevada")}
             </Link>
+            <Link href={localizedHref(locale, "/tarifas")} className="btn-secondary !w-auto">
+              {pickLocale(locale, "Ver tarifas", "See rates")}
+            </Link>
+            <a
+              href={site.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary !w-auto"
+            >
+              WhatsApp
+            </a>
           </div>
         </div>
       </div>

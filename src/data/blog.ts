@@ -1168,7 +1168,7 @@ Free heel and Nordic-style technique: telemark. Alpine/snow off-piste priority: 
     coverAltEn: "Ski goggles on a helmet in Sierra Nevada",
     relatedSlugs: ["que-llevar-primer-dia-nieve","consejos-primera-vez-sierra-nevada","normas-seguridad-pista-esqui"],
     migrated: false,
-    contentEs: `En Sierra Nevada el sol pegado en la nieve puede ser deslumbrante incluso en pleno invierno. Las gafas de esquí o snowboard no son un accesorio de postureo: protegen tus ojos del UV, del viento y de la nieve que levantan otros esquiadores. Elegir bien evita dolores de cabeza, lágrimas y una jornada incómoda.
+    contentEs: `En Sierra Nevada el sol pegado en la nieve puede ser deslumbrante incluso en pleno invierno. Las gafas de esquí o snowboard no son un accesorio de postureo: protegen tus ojos del UV, del viento y de la nieve que levantan otros esquiadores. Elegir bien evita dolores de cabeza, lágrimas y una jornada incómoda. Si vienes a esquiar o hacer snowboard, combina el material con una [clase](/clases) y [reserva online](/reserva).
 
 ## Protección UV: lo no negociable
 
@@ -1201,7 +1201,7 @@ Técnicamente sí en días muy nublados, pero no lo recomendamos. Un instructor 
 ### Equípate bien y aprende mejor
 
 Las gafas son una pieza del puzzle—completa tu checklist con [qué llevar a la nieve](/blog/que-llevar-esqui-sierra-nevada). La otra pieza es una buena [clase](/clases). [Reserva](/reserva) y combina material adecuado con progresión real en Sierra Nevada.`,
-    contentEn: `In Sierra Nevada the sun on snow can be dazzling even in mid-winter. Ski or snowboard goggles are not a fashion accessory: they protect your eyes from UV, wind and spray from other skiers. Choosing well avoids headaches, watering eyes and an uncomfortable day.
+    contentEn: `In Sierra Nevada the sun on snow can be dazzling even in mid-winter. Ski or snowboard goggles are not a fashion accessory: they protect your eyes from UV, wind and spray from other skiers. Choosing well avoids headaches, watering eyes and an uncomfortable day. If you are coming to ski or snowboard, pair the kit with a [lesson](/clases) and [book online](/reserva).
 
 ## UV protection: non-negotiable
 
@@ -1360,7 +1360,7 @@ Pradollano es la zona baja, donde están hoteles, restaurantes y la venta de for
 
 ## Punto de encuentro de Explora School & Club
 
-Una vez arriba, acude a nuestro punto de encuentro oficial en la estación de esquí de Sierra Nevada. Lo encontrarás en Google Maps buscando "Explora School & Club". Tu instructor irá con uniforme Explora para que le identifiques fácilmente. Si tienes dudas el día de la clase, llámanos al +34 660 262 790.
+Una vez arriba, acude a nuestro punto de encuentro oficial en la estación de esquí de Sierra Nevada. Lo encontrarás en Google Maps buscando "Explora School & Club". Tu instructor irá con uniforme Explora para que le identifiques fácilmente. Si tienes dudas el día de la clase, escríbenos por WhatsApp al [${site.phoneDisplay}](${site.whatsappUrl}).
 
 ## Consejos para no llegar tarde a la clase
 
@@ -1397,7 +1397,7 @@ Pradollano is the lower zone, with hotels, restaurants and lift pass sales at Pl
 
 ## Explora School & Club meeting point
 
-Once you are up, head to our official meeting point at Sierra Nevada ski resort. Find it on Google Maps by searching "Explora School & Club". Your instructor wears Explora uniform so you can spot them easily. If you are unsure on lesson day, call us at +34 660 262 790.
+Once you are up, head to our official meeting point at Sierra Nevada ski resort. Find it on Google Maps by searching "Explora School & Club". Your instructor wears Explora uniform so you can spot them easily. If you are unsure on lesson day, message us on WhatsApp at [${site.phoneDisplay}](${site.whatsappUrl}).
 
 ## Tips so you are not late for your lesson
 

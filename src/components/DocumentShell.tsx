@@ -17,10 +17,12 @@ const fraunces = Fraunces({
 type Props = {
   lang: string;
   children: ReactNode;
+  /** Admin stays out of public Analytics reports. */
+  analytics?: boolean;
 };
 
 /** Document shell. `lang` comes from the route segment, not from the request. */
-export function DocumentShell({ lang, children }: Props) {
+export function DocumentShell({ lang, children, analytics = true }: Props) {
   return (
     <html
       lang={lang}
@@ -29,7 +31,7 @@ export function DocumentShell({ lang, children }: Props) {
       className={`${plusJakarta.variable} ${fraunces.variable}`}
     >
       <body className="min-h-dvh bg-nieve text-pizarra antialiased">
-        <GoogleAnalytics />
+        {analytics ? <GoogleAnalytics /> : null}
         {children}
       </body>
     </html>

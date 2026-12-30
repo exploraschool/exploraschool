@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/routing";
+import { PhoneWhatsAppLink } from "@/components/PhoneWhatsAppLink";
 import { site } from "@/data/site";
 import { pickLocale } from "@/lib/locale";
 
@@ -72,9 +73,7 @@ export function ContactInfoPanel({
               >
                 WhatsApp
               </a>
-              <a href={`tel:${site.phone}`} className="btn-secondary !w-auto text-center">
-                {site.phoneDisplay}
-              </a>
+              <PhoneWhatsAppLink className="btn-secondary !w-auto text-center" />
             </div>
             <p className="mt-3 text-xs text-muted">
               {hoursTitle}: {site.openingHours}

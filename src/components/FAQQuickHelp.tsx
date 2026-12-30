@@ -38,7 +38,7 @@ const channels: Channel[] = [
     titleEn: "Call",
     descEs: site.phoneDisplay,
     descEn: site.phoneDisplay,
-    href: `tel:${site.phone}`,
+    href: site.whatsappUrl,
     icon: (
       <svg className={iconClass} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden>
         <path

@@ -17,6 +17,7 @@ import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { BlogToc } from "@/components/blog/BlogToc";
 import { BlogLessonCta } from "@/components/blog/BlogLessonCta";
+import { SalesPathBar } from "@/components/SalesPathBar";
 import { resolvePublicBlogPost } from "@/lib/blog-catalog";
 import {
   faqFromMarkdown,
@@ -164,6 +165,22 @@ export default async function BlogPostPage({ params }: Props) {
           <p className="mt-3 max-w-2xl text-muted">
             {pickLocale(locale, post.excerptEs, post.excerptEn)}
           </p>
+          {[
+            "gafas-esqui-snowboard-sierra-nevada",
+            "ski-goggles-sierra-nevada",
+            "que-llevar-esqui-sierra-nevada",
+            "what-to-pack-skiing-sierra-nevada",
+            "seguridad-esqui-snowboard-sierra-nevada",
+            "ski-snowboard-safety-sierra-nevada",
+            "forfait-sierra-nevada-guia-compra",
+            "sierra-nevada-lift-pass-guide",
+            "primera-vez-esqui-sierra-nevada",
+            "first-time-skiing-sierra-nevada",
+          ].includes(canonicalSlug) ? (
+            <div className="mt-6 max-w-2xl">
+              <SalesPathBar locale={locale} />
+            </div>
+          ) : null}
         </div>
       </section>
 

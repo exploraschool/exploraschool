@@ -25,6 +25,29 @@ export function CookieBanner() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!visible) {
+      document.documentElement.style.removeProperty("--cookie-banner-h");
+      return;
+    }
+    const el = document.querySelector<HTMLElement>("[data-cookie-banner]");
+    if (!el) return;
+    function sync() {
+      const node = document.querySelector<HTMLElement>("[data-cookie-banner]");
+      if (!node) return;
+      document.documentElement.style.setProperty("--cookie-banner-h", `${node.offsetHeight}px`);
+    }
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    window.addEventListener("resize", sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", sync);
+      document.documentElement.style.removeProperty("--cookie-banner-h");
+    };
+  }, [visible, mounted]);
+
   function choose(consent: "accepted" | "rejected") {
     writeCookieConsent(consent);
     setMounted(false);
@@ -62,14 +85,14 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => choose("rejected")}
-            className="rounded-full border border-hielo/25 bg-white px-3 py-1 text-[0.7rem] font-semibold text-hielo transition hover:bg-hielo/8 sm:px-3.5 sm:py-1.5 sm:text-xs"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-hielo/25 bg-white px-3.5 py-2 text-xs font-semibold text-hielo transition hover:bg-hielo/8 sm:min-h-10 sm:px-3.5"
           >
             {t("reject")}
           </button>
           <button
             type="button"
             onClick={() => choose("accepted")}
-            className="rounded-full bg-accent-dark px-3 py-1 text-[0.7rem] font-semibold text-white shadow-sm transition hover:bg-accent-dark/90 active:scale-[0.98] sm:px-3.5 sm:py-1.5 sm:text-xs"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-accent-dark px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-accent-dark/90 active:scale-[0.98] sm:min-h-10 sm:px-3.5"
           >
             {t("accept")}
           </button>

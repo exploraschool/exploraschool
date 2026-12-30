@@ -7,6 +7,7 @@ import {
   COOKIE_CONSENT_REJECTED_EVENT,
   readCookieConsent,
 } from "@/lib/cookie-consent";
+import { isWhatsAppHref, trackEvent } from "@/lib/analytics";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -28,6 +29,23 @@ export function GoogleAnalytics() {
       window.removeEventListener(COOKIE_CONSENT_REJECTED_EVENT, sync);
     };
   }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+
+    function onClick(event: MouseEvent) {
+      const target = event.target as HTMLElement | null;
+      const link = target?.closest("a");
+      if (!link) return;
+      const href = link.href || link.getAttribute("href") || "";
+      if (isWhatsAppHref(href)) {
+        trackEvent("generate_lead", { method: "whatsapp" });
+      }
+    }
+
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [enabled]);
 
   if (!GA_ID || !enabled) return null;
 

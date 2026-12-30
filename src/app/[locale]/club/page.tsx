@@ -470,7 +470,11 @@ function ClubProgramme({ locale }: { locale: string }) {
                   </a>
                 </div>
                 <p className="mt-7 text-xs text-on-dark-muted sm:mt-8">
-                  {club.phoneDisplay} · {pickLocale(locale, "Lunes a domingo 8:00–21:00", "Monday to Sunday 8:00–21:00")}
+                  <a href={club.whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+                    {club.phoneDisplay}
+                  </a>
+                  {" · "}
+                  {pickLocale(locale, "Lunes a domingo 8:00–21:00", "Monday to Sunday 8:00–21:00")}
                 </p>
               </div>
             </div>

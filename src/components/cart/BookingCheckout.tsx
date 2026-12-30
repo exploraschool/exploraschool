@@ -22,6 +22,7 @@ import { HorizontalScroller } from "@/components/HorizontalScroller";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getHighlightedProducts } from "@/data/products";
 import { productCardsClass } from "@/lib/product-cards-layout";
+import { trackEvent, trackEventWhenReady } from "@/lib/analytics";
 
 const inputClass =
   "w-full rounded-xl border border-hielo/15 bg-nieve px-4 py-3 text-sm text-pizarra placeholder:text-muted focus:border-hielo focus:outline-none";
@@ -104,6 +105,14 @@ export function BookingCheckout() {
   const total = cartTotal(items);
   const highlighted = getHighlightedProducts().slice(0, 3);
   const itemsMissingDiscipline = items.some((item) => !item.discipline);
+
+  useEffect(() => {
+    if (!isReady || items.length === 0 || sent) return;
+    return trackEventWhenReady("begin_checkout", {
+      currency: "EUR",
+      value: total,
+    });
+  }, [isReady, items.length, sent, total]);
   const showDiscountLabel =
     isEarlyBirdActive() || items.some((item) => isDiscountActiveForProduct(item.productId));
   const signedIn = Boolean(student);
@@ -200,6 +209,11 @@ export function BookingCheckout() {
       return;
     }
 
+    trackEvent("generate_lead", {
+      method: "booking",
+      currency: "EUR",
+      value: cartTotal(bookable),
+    });
     clearCart();
     setSent(true);
   }
@@ -269,9 +283,19 @@ export function BookingCheckout() {
             </div>
             <h2 className="mt-6 font-display text-2xl font-semibold text-hielo">{t("emptyTitle")}</h2>
             <p className="mx-auto mt-3 max-w-md text-sm text-muted">{t("emptyDesc")}</p>
-            <Link href="/clases" className="btn-primary mt-8 inline-flex !w-auto">
-              {t("browseClasses")}
-            </Link>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href="/clases" className="btn-primary inline-flex !w-auto">
+                {t("browseClasses")}
+              </Link>
+              <a
+                href={site.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary inline-flex !w-auto"
+              >
+                WhatsApp
+              </a>
+            </div>
           </div>
 
           <ol className="mt-10 grid gap-4 sm:grid-cols-3">

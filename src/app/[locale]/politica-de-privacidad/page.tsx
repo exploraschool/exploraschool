@@ -3,6 +3,7 @@ import { site } from "@/data/site";
 import { pickLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 import { PRODUCTION_SITE_URL } from "@/lib/site-url";
+import { PhoneWhatsAppLink } from "@/components/PhoneWhatsAppLink";
 import { Link } from "@/i18n/routing";
 import type { Metadata } from "next";
 
@@ -60,7 +61,7 @@ export default async function PrivacidadPage({ params }: Props) {
             {pickLocale(locale, "Reservas y ejercicio de derechos: ", "Bookings and data rights: ")}
             <a href={`mailto:${site.email}`}>{site.email}</a>
             {" · "}
-            <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+            <PhoneWhatsAppLink />
           </li>
           <li>
             {pickLocale(

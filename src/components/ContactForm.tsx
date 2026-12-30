@@ -6,6 +6,7 @@ import { useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { site } from "@/data/site";
 import { z } from "zod";
+import { trackEvent } from "@/lib/analytics";
 
 const schema = z.object({
   name: z.string().min(2),
@@ -58,6 +59,7 @@ export function ContactForm() {
         body: JSON.stringify(parsed.data),
       });
       if (!res.ok) throw new Error("Failed");
+      trackEvent("generate_lead", { method: "contact" });
       setStatus("success");
       e.currentTarget.reset();
     } catch {
